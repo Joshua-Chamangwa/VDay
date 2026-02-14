@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ff9a9e, #fecfef);
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 120px;
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    .heart-button {
+      font-size: 60px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+
+    .heart-button:hover {
+      transform: scale(1.2);
+    }
+
+    #message {
+      display: none;
+      margin-top: 30px;
+      font-size: 20px;
+      padding: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Floating Hearts */
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Heyy</h1>
+  <p>Tap the heart</p>
+
+  <div class="heart-button" onclick="showLove()">❤️</div>
+
+  <div id="message">
+    Happy Valentine's Day Tokss ❤️
+  </div>
+
+  
+
+  <script>
+    function showLove() {
+      document.getElementById("message").style.display = "block";
+      
+    }
+
+    // Create floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("floating-heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
